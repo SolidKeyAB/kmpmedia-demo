@@ -248,6 +248,12 @@ private fun describeIngredients(stage: com.solidkey.painpoints.stage.OGStage): L
             is OGStageContent.Image -> "🖼️ cutout — ${c.frames.size} frame${if (c.frames.size == 1) "" else "s"}"
             is OGStageContent.Cloth -> "🌬️ cloth strip — a wind-blown ${c.cloth.name ?: "banner"}"
             is OGStageContent.Solid -> "🎨 solid fill"
+            is OGStageContent.Aurora -> "🌌 aurora curtains"
+            is OGStageContent.Crack -> "💥 ground cracks"
+            is OGStageContent.Firefly -> "✨ firefly motes"
+            is OGStageContent.Ripple -> "💧 ripple ring"
+            is OGStageContent.Shockwave -> "🌊 shockwave"
+            is OGStageContent.Wave -> "〰️ wave bands"
         }
     }
 
