@@ -25,6 +25,12 @@ kotlin {
         }
     }
 
+    // Web target — Compose Multiplatform 1.7.3 supports wasmJs via Skiko
+    wasmJs {
+        browser()
+        binaries.executable()
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -39,6 +45,15 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
+        }
+        val wasmJsMain by getting {
+            dependencies {
+                implementation(compose.runtime)
+                implementation(compose.foundation)
+                implementation(compose.material3)
+                implementation(compose.ui)
+                implementation(libs.kotlinx.coroutines.core)
+            }
         }
     }
 }
